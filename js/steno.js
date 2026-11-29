@@ -233,6 +233,8 @@ const pages = Object.freeze({
         switch (select) {
             case 0:
                 page = pages.shortForm;
+                document.getElementById("typePrac").style.display = "block";
+                document.getElementById("typeTarg").style.display = "none";
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoBriefs[current][0];
                 familiarColor("word");
@@ -240,6 +242,8 @@ const pages = Object.freeze({
                 break;
             case 1:
                 page = pages.punctuations;
+                document.getElementById("typePrac").style.display = "block";
+                document.getElementById("typeTarg").style.display = "none";
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoPunctuations[current][0];
                 familiarColor("punct");
@@ -247,6 +251,9 @@ const pages = Object.freeze({
                 break;
             case 2:
                 page = pages.target;
+                document.getElementById("typePrac").style.display = "none";
+                document.getElementById("typeTarg").style.display = "flex";
+                document.getElementById("typeTarg").scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
                 break;
             case 3:
                 page = pages.target2;
@@ -298,13 +305,9 @@ const pages = Object.freeze({
 
     function init() {
         console.log("Hello, World!");
-        document.getElementById("displayWord").innerHTML = stenoBriefs[current][0];
         progress = getCookie("progressShort");
         setCookie("progressShort", progress, 365);
-        
-        document.getElementById("progressBar").style.width = progress.toString(10) + "%";
-        updateProgress();
-        familiarColor("word");
+        setPage(0);
     }
 
     // event listeners
@@ -407,6 +410,17 @@ const pages = Object.freeze({
                 else progress = 38;
                 setCookie("progressPunct", progress, 365);
             }
+        }
+
+
+        if (page == pages.target) {
+            document.getElementById("typeTarg").innerHTML = "";
+            target = document.createElement("span");
+            document.getElementById("typeTarg").appendChild(target);
+            target.classList.add("target");
+            target.style.display = "flex";
+            target.style.top = String(Math.floor(Math.random() * (100))) + "%";
+            target.style.left = String(Math.floor(Math.random() * (100))) + "%";
         }
 
         // if gave up

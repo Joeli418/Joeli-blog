@@ -13,7 +13,7 @@
 		<br>
         <meta name="viewport" content="user-scalable = 0">
 		<center>
-            <div style="display: flex;gap: 16px; padding-left: 5vw;">
+            <div style="display: flex; gap: 16px; padding-left: 5vw;">
                 <img src= "images/steno.png" style="border-radius:20px ;" height=100px width=100px boarder=3px>
 			    <h1 class="titlecontainer, titlefont">
 				Steno Playground
@@ -31,7 +31,7 @@
         </div>
         
 
-        <div class="textbox" style="margin-top: 0vh;">
+        <div id = "typePrac" class="textbox" style="margin-top: 0vh;">
             <center>
                 <table>
                     <tr>
@@ -70,7 +70,12 @@
             </center>
         </div>
 
-
+        <div id = "typeTarg" class="textbox_cyan" style="margin-top: 0vh; display: flex;
+        align-items: center; justify-content: center; text-align:center;height: 80vh; 
+        font-family: 'Audiowide'; color: black; position:relative;">
+            press any button to start
+            <span class="target" id="targetCirc" style="display: none;"></span>
+        </div>
         
 		<hr color="#0032a8" border-width="5px">
 		
@@ -147,6 +152,16 @@
         position: absolute;
         background-color: rgb(0, 255, 72);
         
+    }
+
+    .target {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        height: 64px;
+        width: 64px;
+        background-color: #ff3333;
+        border-radius: 50%;
+        display: inline-block;
     }
 </style>
 
