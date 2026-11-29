@@ -105,10 +105,10 @@ const stenoPunctuations = [
     [".", "TP-PL"],
     [".", "P-P"],
     [",", "KW-BG"],
-    ["' open", "AE"],
-    ["' close", "A*E"],
-    ["\" open", "KW-GS"],
-    ["\" close", "KR-GS"],
+    ["'", "AE"],
+    ["'", "A*E"],
+    ["\"", "KW-GS"],
+    ["\"", "KR-GS"],
     ["?", "H-F"],
     ["-", "H-PB"],
     [":", "STPH-FPLT"],
@@ -211,7 +211,21 @@ const pages = Object.freeze({
     }
 
     function updateProgress(){
-        document.getElementById("progressBar").style.width = progress.toString(10) + "%";
+        progressBar = 0;
+        if (page == pages.shortForm){
+            for (let i = 0; i < progress; i++) {
+                progressBar += getCookie("word" + String(i));
+            }
+            progressBar = progressBar * 100 / (100 * 3);
+        } else if (page == pages.punctuations){
+            for (let i = 0; i < progress; i++) {
+                progressBar += getCookie("punct" + String(i));
+            }
+            progressBar = progressBar * 100 / (38 * 3);
+        } 
+        
+        
+        document.getElementById("progressBar").style.width = progressBar.toString(10) + "%";
     }
 
     function setPage(select) {
@@ -221,11 +235,13 @@ const pages = Object.freeze({
                 page = pages.shortForm;
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoBriefs[current][0];
+                familiarColor("word");
                 break;
             case 1:
                 page = pages.punctuations;
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoPunctuations[current][0];
+                familiarColor("punct");
                 break;
             case 2:
                 page = pages.target;
@@ -238,6 +254,27 @@ const pages = Object.freeze({
         }
         textbox.textContent = "";
         updateProgress();
+    }
+
+    function familiarColor(cookieVal) {
+        // color based on familiarity
+        familiarity = getCookie(cookieVal + String(current));
+        console.log("familiarity of new word is " + familiarity)
+        switch (familiarity) {
+            case 0:
+                document.getElementById("displayWord").style.background = "#ff867d";
+                break;
+            case 1:
+                document.getElementById("displayWord").style.background = "#ffcb7d";
+                break;
+            case 2:
+                document.getElementById("displayWord").style.background = "#fff67d";
+                break;
+            case 3:
+                document.getElementById("displayWord").style.background = "#99ff7d";
+                break;
+            default:
+        }
     }
 
     function wrongWord() {
@@ -265,11 +302,14 @@ const pages = Object.freeze({
         
         document.getElementById("progressBar").style.width = progress.toString(10) + "%";
         updateProgress();
+        familiarColor("word");
     }
 
     // event listeners
     document.addEventListener("keydown", (event) => {
-        console.log("Key pressed:", event.key, "Code:", event.code);
+        // no space scrolling
+        if (event.key === " ") event.preventDefault(); 
+
         const textbox = document.getElementById("textbox");
         if (event.key.length === 1) {
             correct = 0; // correct = 1 will happen after the nextline
@@ -288,7 +328,7 @@ const pages = Object.freeze({
 
         // correct answer is typed
         if ((page == pages.shortForm) && 
-            (textbox.textContent.trimStart() === stenoBriefs[current][0]))  {
+            (textbox.textContent.trimStart().toLowerCase() === stenoBriefs[current][0]))  {
             // flush the textbox that user typed
             textbox.textContent = "";
             correct = 1;
@@ -308,11 +348,18 @@ const pages = Object.freeze({
             // display the new word
             document.getElementById("answer").innerHTML = "";
             document.getElementById("displayWord").innerHTML = stenoBriefs[current][0];
+
+            // color based on familiarity
+            familiarColor("word");
+
             pass = 1;
+            // check if it passed
             for (let i = 0; i < progress; i++) {
                 value = getCookie("word" + String(i));
+                console.log("value of \"" + stenoBriefs[i][0] + "\" is " + value);
                 if (value < 3) pass = 0;
             }
+
             if (pass == 1) {
                 progress = getCookie("progressShort");
                 if (progress < 100) progress++;
@@ -343,6 +390,10 @@ const pages = Object.freeze({
             // display the new word
             document.getElementById("answer").innerHTML = "";
             document.getElementById("displayWord").innerHTML = stenoPunctuations[current][0];
+
+            // color based on familiarity
+            familiarColor("punct");
+
             pass = 1;
             for (let i = 0; i < progress; i++) {
                 value = getCookie("punct" + String(i));

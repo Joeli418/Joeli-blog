@@ -194,7 +194,7 @@ body{
     margin-bottom: 0;
     margin-top: 0.5vw;
     background: #E6FAFC;
-    font-family: century-gothic, sans-serif;
+    font-family: monospace;
     font-size: 20px;
     color: #131515;
     overflow-x: hidden;
@@ -230,7 +230,7 @@ a {
 }
 
 p{
-    font-family: century-gothic, sans-serif;
+    font-family: monospace;
     margin-right: 3vw;
 }
 
