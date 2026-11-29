@@ -10,7 +10,7 @@
         ["be", "B"],
         ["by", "PWEU"],
         ["he", "E"],
-        ["I", "EU"],
+        ["i", "EU"],
         ["this", "TH"],
         ["are", "R-"],
         ["which", "WEU"],
@@ -236,12 +236,14 @@ const pages = Object.freeze({
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoBriefs[current][0];
                 familiarColor("word");
+                progress = getCookie("progressShort");
                 break;
             case 1:
                 page = pages.punctuations;
                 document.getElementById("answer").innerHTML = "";
                 document.getElementById("displayWord").innerHTML = stenoPunctuations[current][0];
                 familiarColor("punct");
+                progress = getCookie("progressPunct");
                 break;
             case 2:
                 page = pages.target;
