@@ -230,6 +230,12 @@ const pages = Object.freeze({
         document.getElementById("progressBar").style.width = progressBar.toString(10) + "%";
     }
 
+    function biasedCoin(p, cookieString) {
+        value = getCookie(cookieString + String(current));
+        // 1 means skip, 0 means keep
+        return Math.random() < (p * value / 3) ? 1 : 0;
+    }
+
     function setPage(select) {
         
         switch (select) {
@@ -387,7 +393,7 @@ const pages = Object.freeze({
             gaveUp = 0;
             // get a new random value
             last = current;
-            while(last == current && progress != 0) {
+            while((last == current && progress != 0) || biasedCoin(0.7, "word")) {
                 current = Math.floor(Math.random() * (progress + 1));
             }
             // display the new word
