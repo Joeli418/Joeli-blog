@@ -102,8 +102,7 @@
     ];
 
 const stenoPunctuations = [
-    [".", "TP-PL"],
-    [".", "P-P"],
+    [".", "TP-PL or P-P"],
     [",", "KW-BG"],
     ["'", "AE"],
     ["'", "A*E"],
@@ -202,7 +201,7 @@ const pages = Object.freeze({
             }
 
             // clear punc array
-            for (let i = 0; i < 38; i++) {
+            for (let i = 0; i < 37; i++) {
                 setCookie("punct" + String(i), 0, -1);
             }
 
@@ -224,7 +223,7 @@ const pages = Object.freeze({
             for (let i = 0; i < progress; i++) {
                 progressBar += getCookie("punct" + String(i));
             }
-            progressBar = progressBar * 100 / (38 * 3);
+            progressBar = progressBar * 100 / (37 * 3);
         } 
         
         
@@ -416,7 +415,7 @@ const pages = Object.freeze({
 
         // correct answer is typed
         if ((page == pages.punctuations) && 
-            (textbox.textContent.trimStart() === stenoPunctuations[current][0]))  {
+            (textbox.textContent === stenoPunctuations[current][0]))  {
             // flush the textbox that user typed
             textbox.textContent = "";
             correct = 1;
@@ -436,7 +435,11 @@ const pages = Object.freeze({
             // display the new word
             document.getElementById("answer").innerHTML = "";
             document.getElementById("displayWord").innerHTML = stenoPunctuations[current][0];
-
+            if (current == 2 || current == 4) {
+                document.getElementById("displayWord").innerHTML += " (opening)";
+            } else if (current == 3 || current == 5) {
+                document.getElementById("displayWord").innerHTML += " (closing)";
+            }
             // color based on familiarity
             familiarColor("punct");
 
@@ -447,8 +450,8 @@ const pages = Object.freeze({
             }
             if (pass == 1) {
                 progress = getCookie("progressPunct");
-                if (progress < 38) progress++;
-                else progress = 38;
+                if (progress < 37) progress++;
+                else progress = 37;
                 setCookie("progressPunct", progress, 365);
             }
         }
