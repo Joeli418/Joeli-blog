@@ -72,7 +72,7 @@
 
         <div id = "typeTarg" class="textbox_cyan" style="margin-top: 0vh; display: flex;
         align-items: center; justify-content: center; text-align:center;height: 80vh; 
-        font-family: 'Audiowide'; color: black; position:relative;">
+        font-family: 'Audiowide'; color: black; position:relative;" onclick="targDivClicked()">
             press any button to start
             <span class="target" id="targetCirc" style="display: none;"></span>
         </div>
@@ -161,7 +161,11 @@
         width: 64px;
         background-color: #ff3333;
         border-radius: 50%;
+        transition: ease-out 0.1s;
         display: inline-block;
+    }
+    .target:hover {
+        background-color: #33ff70;
     }
 </style>
 

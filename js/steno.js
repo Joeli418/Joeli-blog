@@ -155,6 +155,9 @@ const pages = Object.freeze({
     gaveUp = 0;
     correct = 0;
     page = 0;
+    targPrompt = 0;
+    targCount = 0;
+    targStartTime = 0;
 
     init();
 
@@ -303,6 +306,44 @@ const pages = Object.freeze({
         }
     }
 
+    function createTarget() {
+        document.getElementById("typeTarg").innerHTML = ""; // this line also deletes whatever is inside
+        if (targCount <= 0) {
+            console.log("hi!");
+            d = new Date();
+            timeTaken = (d.getTime() - targStartTime) / 1000;
+            document.getElementById("typeTarg").innerHTML = "Current time taken is " + timeTaken + " seconds<br>Press any button to try again";
+            targPrompt = 0; 
+            return;
+        }
+        target = document.createElement("span");
+        target.id = "currTarg"
+        document.getElementById("typeTarg").appendChild(target);
+        target.classList.add("target");
+        target.style.display = "flex";
+        divWidth = document.getElementById('typeTarg').offsetWidth;
+        divHeight = document.getElementById('typeTarg').offsetHeight;
+        divHeight = divHeight - (64);
+        divWidth = divWidth - (64);
+        target.style.top = String(32 + Math.floor(Math.random() * divHeight + 1)) + "px";
+        target.style.left = String(32 + Math.floor(Math.random() * divWidth + 1)) + "px";
+        target.onclick = createTarget; 
+        targCount--;
+        console.log(targCount);
+    }
+
+    /* function targDivClicked()  {
+        if (page == pages.target && targPrompt == 0) {
+            targCount = 10;
+            console.log("reset!");
+            d = new Date();
+            targStartTime = d.getTime();
+            createTarget();
+            targPrompt = 1;
+        }
+    }
+    */
+
     function init() {
         console.log("Hello, World!");
         progress = getCookie("progressShort");
@@ -413,14 +454,12 @@ const pages = Object.freeze({
         }
 
 
-        if (page == pages.target) {
-            document.getElementById("typeTarg").innerHTML = "";
-            target = document.createElement("span");
-            document.getElementById("typeTarg").appendChild(target);
-            target.classList.add("target");
-            target.style.display = "flex";
-            target.style.top = String(Math.floor(Math.random() * (100))) + "%";
-            target.style.left = String(Math.floor(Math.random() * (100))) + "%";
+        if (page == pages.target && targPrompt == 0) {
+            targCount = 10;
+            d = new Date();
+            targStartTime = d.getTime();
+            createTarget();
+            targPrompt = 1;
         }
 
         // if gave up
