@@ -4,7 +4,7 @@ var page = path.split("/").pop();
 
 document.write("<header>")
 
-document.write("<img src= 'images/sig_tab_logo.png' class='navlogo' height=100px width=100px boarder=3px>")
+document.write("<img src= '/images/sig_tab_logo.png' class='navlogo' height=100px width=100px boarder=3px>")
 document.write("<nav>")
 document.write("    <ul>")
 document.write("        <li><a href='index.html'><button class='btn2'>Home</button></a></li>")
@@ -24,11 +24,11 @@ if (page == "about.html") {
 else {
     document.write("            <li><a href='about.html'><button class='abtn' id='aboutbtn2' >About</button></a></li>")
 }
-document.write("            <li><a href='projects.html'><button class='btn6' id='craftbtn'>Projects</button></a></li>")
-document.write("            <li><a href='music.html'><button class='btn6' id='musicbtn'>Music</button></a></li>")
-document.write("            <li><a href='friends.html'><button class='btn6' id='friendsbtn'>Friends</button></a></li>")
-document.write("            <li><a href='menu.html'><button class='btn6' id='foodbtn'>Food</button></a></li>")
-document.write("            <li><a href='gifts.html'><button class='btn6' id='tradebtn'>Gifts</button></a></li>")
+document.write("            <li><a href='/html/about/projects.html'><button class='btn6' id='craftbtn'>Projects</button></a></li>")
+document.write("            <li><a href='/html/about/music.html'><button class='btn6' id='musicbtn'>Music</button></a></li>")
+document.write("            <li><a href='/html/about/friends.html'><button class='btn6' id='friendsbtn'>Friends</button></a></li>")
+document.write("            <li><a href='/html/about/menu.html'><button class='btn6' id='foodbtn'>Food</button></a></li>")
+document.write("            <li><a href='/html/about/gifts.html'><button class='btn6' id='tradebtn'>Gifts</button></a></li>")
 document.write("        </ul>")
 document.write("    </nav>")	
 document.write("</xheader>")
@@ -37,8 +37,8 @@ document.write("<xheader id='ext2'>")
 document.write("    <nav>")
 document.write("        <ul>")
 document.write("            <li><a><button class='abtn' id='otherbtn2' >Others</button></a></li>")
-document.write("            <li><a href='contact.html'><button class='btn6' id='contactbtn'>Contact</button></a></li>")
-document.write("            <li><a href='reference.html'><button class='btn6' id='referencebtn'>Ref</button></a></li>")
+document.write("            <li><a href='/html/others/contact.html'><button class='btn6' id='contactbtn'>Contact</button></a></li>")
+document.write("            <li><a href='/html/others/reference.html'><button class='btn6' id='referencebtn'>Ref</button></a></li>")
 document.write("        </ul>")
 document.write("    </nav>")	
 document.write("</xheader>")
@@ -56,14 +56,14 @@ else {
 }
 
 
-document.write("<a href='projects.html'>Projects</a>")
-document.write("<a href='music.html'>Music</a>")
-document.write("<a href='friends.html'>Friends</a>")
-document.write("<a href='menu.html'>Food</a>")
-document.write("<a href='gifts.html'>Gift</a>")
+document.write("<a href='/html/about/projects.html'>Projects</a>")
+document.write("<a href='/html/about/music.html'>Music</a>")
+document.write("<a href='/html/about/friends.html'>Friends</a>")
+document.write("<a href='/html/about/menu.html'>Food</a>")
+document.write("<a href='/html/about/gifts.html'>Gift</a>")
 document.write("<a href='games.html'>Games</a>")
-document.write("<a href='contact.html'>Contact</a>")
-document.write("<a href='reference.html'>Reference</a>")
+document.write("<a href='/html/others/contact.html'>Contact</a>")
+document.write("<a href='/html/others/reference.html'>Reference</a>")
 
 document.write("</div>")
 
